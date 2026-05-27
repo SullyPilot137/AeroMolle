@@ -1,0 +1,550 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AeroMolle – 90-Day Social Media Plan</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;600;700;900&family=Barlow:wght@300;400;500;600&display=swap');
+  :root {
+    --navy: #0a1628;
+    --blue: #1a3a6b;
+    --sky: #2d7dd2;
+    --gold: #f5a623;
+    --silver: #c8d6e5;
+    --white: #f8fafd;
+    --card: #111f35;
+    --border: rgba(45,125,210,0.25);
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { background: var(--navy); color: var(--white); font-family: 'Barlow', sans-serif; min-height: 100vh; }
+  
+  header { background: linear-gradient(135deg, #0a1628 0%, #1a3a6b 100%); border-bottom: 2px solid var(--gold); padding: 40px; text-align: center; position: relative; overflow: hidden; }
+  header::before { content: ''; position: absolute; inset: 0; background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%232d7dd2' fill-opacity='0.05'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E"); }
+  header h1 { font-family: 'Barlow Condensed', sans-serif; font-size: 48px; font-weight: 900; letter-spacing: 2px; text-transform: uppercase; color: var(--white); position: relative; }
+  header h1 span { color: var(--gold); }
+  header p { font-size: 14px; color: var(--silver); letter-spacing: 3px; text-transform: uppercase; margin-top: 8px; position: relative; }
+
+  .tabs { display: flex; gap: 0; border-bottom: 1px solid var(--border); background: #0d1e36; padding: 0 40px; overflow-x: auto; }
+  .tab { padding: 14px 24px; font-family: 'Barlow Condensed', sans-serif; font-size: 13px; letter-spacing: 2px; text-transform: uppercase; font-weight: 600; cursor: pointer; border-bottom: 3px solid transparent; color: var(--silver); transition: all 0.2s; white-space: nowrap; background: none; border-top: none; border-left: none; border-right: none; }
+  .tab:hover { color: var(--white); }
+  .tab.active { color: var(--gold); border-bottom-color: var(--gold); }
+
+  .container { max-width: 1100px; margin: 0 auto; padding: 40px; }
+  .section { display: none; }
+  .section.active { display: block; }
+
+  .phase-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; margin-bottom: 40px; }
+  .phase-card { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 24px; position: relative; overflow: hidden; }
+  .phase-card::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 4px; }
+  .phase-card.p1::before { background: var(--sky); }
+  .phase-card.p2::before { background: var(--gold); }
+  .phase-card.p3::before { background: #e05c3b; }
+  .phase-label { font-family: 'Barlow Condensed', sans-serif; font-size: 11px; letter-spacing: 3px; text-transform: uppercase; color: var(--silver); margin-bottom: 8px; }
+  .phase-title { font-family: 'Barlow Condensed', sans-serif; font-size: 28px; font-weight: 700; color: var(--white); margin-bottom: 4px; }
+  .phase-range { font-size: 12px; color: var(--silver); margin-bottom: 16px; }
+  .phase-desc { font-size: 13px; color: var(--silver); line-height: 1.6; }
+
+  .platform-header { display: flex; align-items: center; gap: 12px; margin-bottom: 24px; }
+  .platform-badge { padding: 6px 16px; border-radius: 20px; font-family: 'Barlow Condensed', sans-serif; font-size: 13px; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; }
+  .ig { background: rgba(225,48,108,0.2); border: 1px solid rgba(225,48,108,0.4); color: #f06292; }
+  .fb { background: rgba(24,119,242,0.2); border: 1px solid rgba(24,119,242,0.4); color: #64b5f6; }
+  .li { background: rgba(0,119,181,0.2); border: 1px solid rgba(0,119,181,0.4); color: #4dd0e1; }
+
+  .week-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 16px; margin-bottom: 32px; }
+  .week-card { background: #0d1e36; border: 1px solid var(--border); border-radius: 8px; padding: 20px; }
+  .week-num { font-family: 'Barlow Condensed', sans-serif; font-size: 11px; letter-spacing: 3px; text-transform: uppercase; color: var(--sky); margin-bottom: 6px; }
+  .week-theme { font-family: 'Barlow Condensed', sans-serif; font-size: 20px; font-weight: 700; color: var(--white); margin-bottom: 12px; }
+  .post-list { list-style: none; }
+  .post-list li { font-size: 12px; color: var(--silver); padding: 6px 0; border-bottom: 1px solid rgba(255,255,255,0.05); display: flex; gap: 8px; }
+  .post-list li:last-child { border-bottom: none; }
+  .post-tag { font-family: 'Barlow Condensed', sans-serif; font-size: 10px; letter-spacing: 1px; padding: 2px 7px; border-radius: 3px; font-weight: 600; flex-shrink: 0; height: fit-content; margin-top: 2px; }
+  .tag-reel { background: rgba(225,48,108,0.2); color: #f06292; }
+  .tag-post { background: rgba(45,125,210,0.2); color: #90caf9; }
+  .tag-story { background: rgba(245,166,35,0.2); color: var(--gold); }
+  .tag-video { background: rgba(76,175,80,0.2); color: #a5d6a7; }
+  .tag-article { background: rgba(156,39,176,0.2); color: #ce93d8; }
+  .tag-fb { background: rgba(24,119,242,0.2); color: #64b5f6; }
+  .tag-li { background: rgba(0,119,181,0.2); color: #4dd0e1; }
+
+  .caption-box { background: #0d1e36; border-left: 3px solid var(--gold); border-radius: 0 8px 8px 0; padding: 16px 20px; margin: 16px 0; }
+  .caption-label { font-family: 'Barlow Condensed', sans-serif; font-size: 10px; letter-spacing: 3px; text-transform: uppercase; color: var(--gold); margin-bottom: 8px; }
+  .caption-text { font-size: 13px; color: var(--silver); line-height: 1.7; font-style: italic; }
+
+  .kpi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 16px; margin-bottom: 32px; }
+  .kpi-card { background: var(--card); border: 1px solid var(--border); border-radius: 10px; padding: 20px; text-align: center; }
+  .kpi-val { font-family: 'Barlow Condensed', sans-serif; font-size: 36px; font-weight: 900; color: var(--gold); }
+  .kpi-label { font-size: 11px; color: var(--silver); text-transform: uppercase; letter-spacing: 1px; margin-top: 4px; }
+
+  .hashtag-cloud { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
+  .hashtag { background: rgba(45,125,210,0.15); border: 1px solid var(--border); border-radius: 20px; padding: 5px 12px; font-size: 12px; color: var(--sky); font-family: 'Barlow Condensed', sans-serif; letter-spacing: 1px; }
+
+  h2 { font-family: 'Barlow Condensed', sans-serif; font-size: 32px; font-weight: 900; color: var(--white); margin-bottom: 6px; text-transform: uppercase; letter-spacing: 1px; }
+  h3 { font-family: 'Barlow Condensed', sans-serif; font-size: 18px; font-weight: 700; color: var(--gold); margin: 24px 0 12px; text-transform: uppercase; letter-spacing: 1px; }
+  p.sub { font-size: 13px; color: var(--silver); margin-bottom: 28px; }
+
+  .divider { border: none; border-top: 1px solid var(--border); margin: 32px 0; }
+  .strategy-row { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-bottom: 20px; }
+  @media (max-width: 700px) { .phase-grid { grid-template-columns: 1fr; } .strategy-row { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+<header>
+  <h1>AeroMolle <span>Social Media</span> Strategy</h1>
+  <p>90-Day Growth Plan · IG · FB · LinkedIn · JDAir Parts</p>
+</header>
+
+<div class="tabs">
+  <button class="tab active" onclick="show('overview',this)">Overview</button>
+  <button class="tab" onclick="show('instagram',this)">Instagram</button>
+  <button class="tab" onclick="show('facebook',this)">Facebook</button>
+  <button class="tab" onclick="show('linkedin',this)">LinkedIn</button>
+  <button class="tab" onclick="show('captions',this)">Captions & Hashtags</button>
+  <button class="tab" onclick="show('kpis',this)">KPIs & Goals</button>
+</div>
+
+<div class="container">
+
+  <!-- OVERVIEW -->
+  <div class="section active" id="overview">
+    <h2>90-Day Roadmap</h2>
+    <p class="sub">Three phases — Build, Engage, Convert — designed to grow AeroMolle's community across experimental aviation enthusiasts and EAA members.</p>
+    <div class="phase-grid">
+      <div class="phase-card p1">
+        <div class="phase-label">Phase 1 · Days 1–30</div>
+        <div class="phase-title">Build Authority</div>
+        <div class="phase-range">Weeks 1–4</div>
+        <div class="phase-desc">Establish brand voice, optimize all profiles, launch regular posting cadence, introduce product education content.</div>
+      </div>
+      <div class="phase-card p2">
+        <div class="phase-label">Phase 2 · Days 31–60</div>
+        <div class="phase-title">Grow Community</div>
+        <div class="phase-range">Weeks 5–8</div>
+        <div class="phase-desc">User-generated content push, pilot testimonials, collaborations with aviation YouTubers/builders, EAA AirVenture build-up.</div>
+      </div>
+      <div class="phase-card p3">
+        <div class="phase-label">Phase 3 · Days 61–90</div>
+        <div class="phase-title">Drive Sales</div>
+        <div class="phase-range">Weeks 9–13</div>
+        <div class="phase-desc">EAA AirVenture live coverage, show specials, retargeting campaigns, post-show follow-up, holiday gift guide push.</div>
+      </div>
+    </div>
+
+    <h3>Overall Posting Cadence</h3>
+    <div class="strategy-row">
+      <div class="week-card">
+        <div class="week-num">Instagram</div>
+        <div class="week-theme">5×/week</div>
+        <ul class="post-list">
+          <li><span class="post-tag tag-reel">REEL</span>Mon: Product install / tip video (30–60s)</li>
+          <li><span class="post-tag tag-post">POST</span>Tue: Aircraft model feature photo</li>
+          <li><span class="post-tag tag-story">STORY</span>Wed: Poll, quiz, or behind-the-scenes</li>
+          <li><span class="post-tag tag-reel">REEL</span>Thu: UGC or customer build spotlight</li>
+          <li><span class="post-tag tag-post">POST</span>Fri: Safety tip or lifestyle shot</li>
+        </ul>
+      </div>
+      <div class="week-card">
+        <div class="week-num">Facebook</div>
+        <div class="week-theme">4×/week</div>
+        <ul class="post-list">
+          <li><span class="post-tag tag-fb">FB</span>Mon: Product highlight + Shop link</li>
+          <li><span class="post-tag tag-fb">FB</span>Wed: Community question / forum cross-post</li>
+          <li><span class="post-tag tag-video">VIDEO</span>Thu: Build/install video</li>
+          <li><span class="post-tag tag-fb">FB</span>Sat: Weekend aviation inspiration</li>
+        </ul>
+      </div>
+      <div class="week-card">
+        <div class="week-num">LinkedIn</div>
+        <div class="week-theme">3×/week</div>
+        <ul class="post-list">
+          <li><span class="post-tag tag-article">ARTICLE</span>Mon: Industry insight / aviation safety</li>
+          <li><span class="post-tag tag-li">LI</span>Wed: Company milestone or product news</li>
+          <li><span class="post-tag tag-li">LI</span>Fri: Founder story / behind the brand</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- INSTAGRAM -->
+  <div class="section" id="instagram">
+    <div class="platform-header"><span class="platform-badge ig">Instagram</span><h2>30-Week Content Plan</h2></div>
+    <p class="sub">Focus: visual storytelling, reels, community engagement, aviation lifestyle. Target: RV builders, kit plane pilots, EAA members.</p>
+    
+    <h3>Phase 1 · Weeks 1–4: Build Authority</h3>
+    <div class="week-grid">
+      <div class="week-card">
+        <div class="week-num">Week 1</div>
+        <div class="week-theme">Brand Introduction</div>
+        <ul class="post-list">
+          <li><span class="post-tag tag-reel">REEL</span>"What is AeroMolle?" — 45s origin story + product reveal</li>
+          <li><span class="post-tag tag-post">POST</span>Hero shot: full panel system installed in RV-7 cockpit</li>
+          <li><span class="post-tag tag-story">STORY</span>Swipe poll: "What do you store in your cockpit?" + link to shop</li>
+          <li><span class="post-tag tag-reel">REEL</span>Timelapse: panel install in under 60 seconds</li>
+          <li><span class="post-tag tag-post">POST</span>Safety quote over cockpit flat lay photo</li>
+        </ul>
+      </div>
+      <div class="week-card">
+        <div class="week-num">Week 2</div>
+        <div class="week-theme">Product Education</div>
+        <ul class="post-list">
+          <li><span class="post-tag tag-reel">REEL</span>Carousel reel: 6 ways to configure your panel system</li>
+          <li><span class="post-tag tag-post">POST</span>Close-up: PEM nut strap detail shot with copy on compatibility</li>
+          <li><span class="post-tag tag-story">STORY</span>Quiz: "Which mount fits your aircraft?" with link to product pages</li>
+          <li><span class="post-tag tag-reel">REEL</span>Side-by-side: before/after cockpit organization</li>
+          <li><span class="post-tag tag-post">POST</span>Aircraft spotlight: Aviat Husky install photo</li>
+        </ul>
+      </div>
+      <div class="week-card">
+        <div class="week-num">Week 3</div>
+        <div class="week-theme">Safety Utility</div>
+        <ul class="post-list">
+          <li><span class="post-tag tag-reel">REEL</span>"Emergency Reach" — demo of grabbing fire extinguisher mid-sim</li>
+          <li><span class="post-tag tag-post">POST</span>Safety mount flat lay: O2 tank + extinguisher + first aid kit</li>
+          <li><span class="post-tag tag-story">STORY</span>Story series: Top 5 safety items every pilot should carry</li>
+          <li><span class="post-tag tag-reel">REEL</span>Zenith aircraft install walkthrough</li>
+          <li><span class="post-tag tag-post">POST</span>Lifestyle: AeroMolle panel on a cross-country trip</li>
+        </ul>
+      </div>
+      <div class="week-card">
+        <div class="week-num">Week 4</div>
+        <div class="week-theme">Community Launch</div>
+        <ul class="post-list">
+          <li><span class="post-tag tag-reel">REEL</span>Giveaway reel: "Tag your build partner — win a panel kit"</li>
+          <li><span class="post-tag tag-post">POST</span>Repost first UGC customer photo with credit + story</li>
+          <li><span class="post-tag tag-story">STORY</span>Behind-the-scenes: JDAir Parts shop / production</li>
+          <li><span class="post-tag tag-reel">REEL</span>RANS aircraft compatibility video</li>
+          <li><span class="post-tag tag-post">POST</span>"Your tools, your adventure" — lifestyle pilot portrait</li>
+        </ul>
+      </div>
+    </div>
+
+    <h3>Phase 2 · Weeks 5–8: Community Growth</h3>
+    <div class="week-grid">
+      <div class="week-card">
+        <div class="week-num">Week 5</div>
+        <div class="week-theme">Customer Builds</div>
+        <ul class="post-list">
+          <li><span class="post-tag tag-reel">REEL</span>Customer build spotlight #1: Full install walk with owner voiceover</li>
+          <li><span class="post-tag tag-post">POST</span>Mod of the week: creative UGC configuration</li>
+          <li><span class="post-tag tag-story">STORY</span>Q&A: "Ask us anything about AeroMolle"</li>
+          <li><span class="post-tag tag-reel">REEL</span>Cross-country gear setup: what fits in the panel</li>
+          <li><span class="post-tag tag-post">POST</span>Tools & accessories carousel: pliers, flashlights, multi-tools</li>
+        </ul>
+      </div>
+      <div class="week-card">
+        <div class="week-num">Weeks 6–7</div>
+        <div class="week-theme">EAA AirVenture Buildup</div>
+        <ul class="post-list">
+          <li><span class="post-tag tag-reel">REEL</span>"We're headed to Oshkosh" — booth preview + excitement reel</li>
+          <li><span class="post-tag tag-post">POST</span>Countdown graphic: X days to EAA AirVenture</li>
+          <li><span class="post-tag tag-story">STORY</span>Show special preview — scan the QR code at our booth</li>
+          <li><span class="post-tag tag-reel">REEL</span>Packing for AirVenture: AeroMolle in action for the trip</li>
+          <li><span class="post-tag tag-post">POST</span>Past attendee memories + this year's lineup teaser</li>
+        </ul>
+      </div>
+      <div class="week-card">
+        <div class="week-num">Week 8</div>
+        <div class="week-theme">Collab & Partnerships</div>
+        <ul class="post-list">
+          <li><span class="post-tag tag-reel">REEL</span>Collab with aviation YouTuber / kit builder community review</li>
+          <li><span class="post-tag tag-post">POST</span>Partnership announcement: EAA chapter mention</li>
+          <li><span class="post-tag tag-story">STORY</span>Affiliate/ambassador intro story</li>
+          <li><span class="post-tag tag-reel">REEL</span>Head-to-head: MOLLE pouches vs. no organization system</li>
+          <li><span class="post-tag tag-post">POST</span>Weekend fly-out lifestyle content</li>
+        </ul>
+      </div>
+    </div>
+
+    <h3>Phase 3 · Weeks 9–13: EAA, Convert & Close</h3>
+    <div class="week-grid">
+      <div class="week-card">
+        <div class="week-num">Weeks 9–10</div>
+        <div class="week-theme">EAA AirVenture LIVE</div>
+        <ul class="post-list">
+          <li><span class="post-tag tag-story">STORY</span>Daily show stories: booth setup, crowds, demos</li>
+          <li><span class="post-tag tag-reel">REEL</span>Live customer reaction / first-time product experience</li>
+          <li><span class="post-tag tag-post">POST</span>Aircraft spotting at Oshkosh with AeroMolle-equipped planes</li>
+          <li><span class="post-tag tag-reel">REEL</span>End-of-day recap reels from the show floor</li>
+        </ul>
+      </div>
+      <div class="week-card">
+        <div class="week-num">Weeks 11–12</div>
+        <div class="week-theme">Post-Show Conversion</div>
+        <ul class="post-list">
+          <li><span class="post-tag tag-reel">REEL</span>"Missed the show? Order online with 10% off this week only"</li>
+          <li><span class="post-tag tag-post">POST</span>Round-up: Best builds we saw at Oshkosh</li>
+          <li><span class="post-tag tag-story">STORY</span>Link sticker: Show special extended online</li>
+          <li><span class="post-tag tag-reel">REEL</span>Testimonial compilation from AirVenture attendees</li>
+        </ul>
+      </div>
+      <div class="week-card">
+        <div class="week-num">Week 13</div>
+        <div class="week-theme">Gift Guide & Close</div>
+        <ul class="post-list">
+          <li><span class="post-tag tag-post">POST</span>"Gift ideas for the pilot in your life" featuring AeroMolle kits</li>
+          <li><span class="post-tag tag-reel">REEL</span>90-day community lookback: customer photos, builds, wins</li>
+          <li><span class="post-tag tag-story">STORY</span>Sneak peek: next aircraft compatibility drops</li>
+          <li><span class="post-tag tag-post">POST</span>CTA: Join the forums, share your build</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- FACEBOOK -->
+  <div class="section" id="facebook">
+    <div class="platform-header"><span class="platform-badge fb">Facebook</span><h2>Community-First Plan</h2></div>
+    <p class="sub">Facebook focus: long-form community, experimental aircraft groups, older pilot demographic, video campaigns, retargeting.</p>
+    
+    <h3>Key Facebook Strategies</h3>
+    <div class="strategy-row">
+      <div class="week-card">
+        <div class="week-num">Groups Strategy</div>
+        <div class="week-theme">Join & Contribute</div>
+        <ul class="post-list">
+          <li><span class="post-tag tag-fb">GROUP</span>Van's Aircraft RV Community (70k+ members)</li>
+          <li><span class="post-tag tag-fb">GROUP</span>EAA Chapter Groups — regional and national</li>
+          <li><span class="post-tag tag-fb">GROUP</span>Experimental Aircraft Association discussions</li>
+          <li><span class="post-tag tag-fb">GROUP</span>Aviat Husky Owners & Builders</li>
+          <li><span class="post-tag tag-fb">GROUP</span>Kit Plane builders group cross-posts</li>
+        </ul>
+      </div>
+      <div class="week-card">
+        <div class="week-num">Ad Campaign</div>
+        <div class="week-theme">Targeted Reach</div>
+        <ul class="post-list">
+          <li><span class="post-tag tag-video">VIDEO</span>Product demo ad targeting: pilots + homebuilders + EAA</li>
+          <li><span class="post-tag tag-fb">CAROUSEL</span>Aircraft model-specific ads (Vans, Husky, Rans, Zenith)</li>
+          <li><span class="post-tag tag-fb">RETARGET</span>Website visitors retargeting with discount offer</li>
+          <li><span class="post-tag tag-fb">LEAD</span>AirVenture pre-order lead gen form ad</li>
+        </ul>
+      </div>
+    </div>
+
+    <h3>Monthly Facebook Content Themes</h3>
+    <div class="week-grid">
+      <div class="week-card">
+        <div class="week-num">Month 1</div>
+        <div class="week-theme">Awareness</div>
+        <ul class="post-list">
+          <li><span class="post-tag tag-fb">POST</span>Brand story: Who is JDAir Parts / AeroMolle?</li>
+          <li><span class="post-tag tag-video">VIDEO</span>Product walkthrough video (3–5 min, detailed)</li>
+          <li><span class="post-tag tag-fb">POST</span>Aircraft compatibility guide (link to site)</li>
+          <li><span class="post-tag tag-fb">POLL</span>"What's missing from your cockpit?" engagement poll</li>
+        </ul>
+      </div>
+      <div class="week-card">
+        <div class="week-num">Month 2</div>
+        <div class="week-theme">Community + AirVenture</div>
+        <ul class="post-list">
+          <li><span class="post-tag tag-fb">EVENT</span>Create EAA AirVenture booth event page</li>
+          <li><span class="post-tag tag-video">VIDEO</span>UGC customer install video repurposed for FB</li>
+          <li><span class="post-tag tag-fb">POST</span>AirVenture show special announcement</li>
+          <li><span class="post-tag tag-fb">LIVE</span>Facebook Live: pre-show Q&A with the founder</li>
+        </ul>
+      </div>
+      <div class="week-card">
+        <div class="week-num">Month 3</div>
+        <div class="week-theme">Convert & Retain</div>
+        <ul class="post-list">
+          <li><span class="post-tag tag-fb">POST</span>Oshkosh wrap-up: photos, testimonials, big moments</li>
+          <li><span class="post-tag tag-video">VIDEO</span>Customer testimonial compilation video</li>
+          <li><span class="post-tag tag-fb">OFFER</span>Post-show online special (limited time, link to shop)</li>
+          <li><span class="post-tag tag-fb">POST</span>Forum spotlight: best community posts of the quarter</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- LINKEDIN -->
+  <div class="section" id="linkedin">
+    <div class="platform-header"><span class="platform-badge li">LinkedIn</span><h2>B2B & Industry Authority</h2></div>
+    <p class="sub">LinkedIn focus: aerospace professionals, FBOs, flight schools, aviation distributors, and industry press. Build credibility as an innovative aviation manufacturer.</p>
+    
+    <h3>LinkedIn Content Pillars</h3>
+    <div class="week-grid">
+      <div class="week-card">
+        <div class="week-num">Pillar 1</div>
+        <div class="week-theme">Innovation Story</div>
+        <ul class="post-list">
+          <li><span class="post-tag tag-article">ARTICLE</span>Long-form: "How We Brought Military MOLLE Tech to Cockpits"</li>
+          <li><span class="post-tag tag-li">POST</span>Design process photos: prototypes, testing, iteration</li>
+          <li><span class="post-tag tag-li">POST</span>Material science: why lightweight matters in experimental aircraft</li>
+        </ul>
+      </div>
+      <div class="week-card">
+        <div class="week-num">Pillar 2</div>
+        <div class="week-theme">Safety & Standards</div>
+        <ul class="post-list">
+          <li><span class="post-tag tag-article">ARTICLE</span>"Cockpit Organization and Emergency Response Time"</li>
+          <li><span class="post-tag tag-li">POST</span>Weight / load capacity specs — engineering transparency</li>
+          <li><span class="post-tag tag-li">POST</span>Partnership with EAA chapters on safety initiatives</li>
+        </ul>
+      </div>
+      <div class="week-card">
+        <div class="week-num">Pillar 3</div>
+        <div class="week-theme">Market Opportunity</div>
+        <ul class="post-list">
+          <li><span class="post-tag tag-article">ARTICLE</span>"The $X Billion Experimental Aircraft Market and Aftermarket Accessories"</li>
+          <li><span class="post-tag tag-li">POST</span>EAA AirVenture 2025 attendance and market signals</li>
+          <li><span class="post-tag tag-li">POST</span>Dealer / distributor inquiry CTA</li>
+        </ul>
+      </div>
+    </div>
+
+    <h3>Month-by-Month LinkedIn Plan</h3>
+    <div class="week-grid">
+      <div class="week-card">
+        <div class="week-num">Month 1</div>
+        <div class="week-theme">Credibility Build</div>
+        <ul class="post-list">
+          <li><span class="post-tag tag-li">POST</span>Company founding story + mission</li>
+          <li><span class="post-tag tag-article">ARTICLE</span>Guest-perspective post from a builder/pilot on cockpit safety</li>
+          <li><span class="post-tag tag-li">POST</span>Product debut announcement with spec sheet image</li>
+          <li><span class="post-tag tag-li">POST</span>Connect with EAA, AOPA, Van's Aircraft official pages</li>
+        </ul>
+      </div>
+      <div class="week-card">
+        <div class="week-num">Month 2</div>
+        <div class="week-theme">Trade Show Prep</div>
+        <ul class="post-list">
+          <li><span class="post-tag tag-li">POST</span>"We'll be at EAA AirVenture Booth [#]" — professional announcement</li>
+          <li><span class="post-tag tag-article">ARTICLE</span>Preview article: What we're launching at Oshkosh</li>
+          <li><span class="post-tag tag-li">POST</span>Invite aviation journalists and distributors to visit booth</li>
+        </ul>
+      </div>
+      <div class="week-card">
+        <div class="week-num">Month 3</div>
+        <div class="week-theme">Post-Show Momentum</div>
+        <ul class="post-list">
+          <li><span class="post-tag tag-li">POST</span>AirVenture recap: connections made, orders placed</li>
+          <li><span class="post-tag tag-article">ARTICLE</span>"Lessons from our first EAA show" — founder reflection</li>
+          <li><span class="post-tag tag-li">POST</span>Distributor / dealer inquiry CTA with email</li>
+          <li><span class="post-tag tag-li">POST</span>Q3 product roadmap teaser — new aircraft compatibility</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- CAPTIONS & HASHTAGS -->
+  <div class="section" id="captions">
+    <h2>Caption Templates & Hashtag Strategy</h2>
+    <p class="sub">Ready-to-use copy blocks and a curated hashtag bank. Customize names, aircraft models, and product variants per post.</p>
+
+    <h3>Caption Templates by Content Type</h3>
+    
+    <div class="caption-box">
+      <div class="caption-label">Product Launch / Feature Post</div>
+      <div class="caption-text">Your cockpit, your command center. ✈️ The AeroMolle panel system lets you mount up to 10lbs of gear exactly where you need it — fire extinguisher, O2 bottle, survival kit, tools — all within arm's reach at altitude.<br><br>Designed by pilots, engineered for experimental aircraft. Now available for [Vans RV / Aviat Husky / Rans / Zenith].<br><br>👉 Link in bio to build your system.<br>#AeroMolle #AvGeek #ExperimentalAviation #KitPlane</div>
+    </div>
+
+    <div class="caption-box">
+      <div class="caption-label">Customer Spotlight / UGC</div>
+      <div class="caption-text">📸 Builder spotlight: [Name] did something incredible with his [aircraft model] — stacked two AeroMolle panels on the spar cover and now has his entire safety kit and tool roll mounted flush. Zero movement, even at 140 knots.<br><br>Send us your build photos and we'll feature you next. Tag us @AeroMolle or use #MyAeroMolle 👇<br>#HomeBuilder #VansAircraft #RV7 #AvGeek #PilotLife</div>
+    </div>
+
+    <div class="caption-box">
+      <div class="caption-label">Safety / Educational Post</div>
+      <div class="caption-text">In an emergency, seconds matter. 🚨 Most pilots store their fire extinguisher in a bag under the seat. AeroMolle mounts it at eye level, within reach, secured against vibration and G-forces.<br><br>Safety that you don't have to dig for. Always be prepared.<br>#AviationSafety #PilotTips #ExperimentalAviation #AeroMolle #CockpitOrganization</div>
+    </div>
+
+    <div class="caption-box">
+      <div class="caption-label">EAA AirVenture</div>
+      <div class="caption-text">Oshkosh bound! 🛫 Find us at EAA AirVenture 2025, Booth [#]. We're running a show-only special — 10% off when you pay in full at the show, or lock in your order with a 50% deposit.<br><br>Scan the QR code at our booth to pre-order and skip the line. See you on the flight line!<br>#EAA #AirVenture2025 #Oshkosh #ExperimentalAviation #AeroMolle</div>
+    </div>
+
+    <div class="caption-box">
+      <div class="caption-label">LinkedIn Professional Post</div>
+      <div class="caption-text">When we started JDAir Parts, there was no commercially available MOLLE panel system designed for experimental aircraft cockpits. Hundreds of hours of design, testing, and iteration later — AeroMolle exists.<br><br>Our goal: give every pilot the modularity, strength, and customization that MOLLE gear delivers in military field operations — adapted for the unique constraints of a 44-inch cockpit at altitude.<br><br>We're just getting started. Follow along as we expand compatibility to more aircraft and share what we're building next. → [link to product page]<br><br>#Aviation #ExperimentalAviation #AerospaceInnovation #ManufacturingInnovation #EAA</div>
+    </div>
+
+    <h3>Master Hashtag Bank</h3>
+    <div style="margin-bottom:16px;font-size:13px;color:var(--silver);">Use 8–15 per Instagram post. Mix brand + niche + broad. Rotate to avoid shadowban risk.</div>
+    <div class="hashtag-cloud">
+      <span class="hashtag">#AeroMolle</span><span class="hashtag">#JDAirParts</span><span class="hashtag">#ExperimentalAviation</span>
+      <span class="hashtag">#KitPlane</span><span class="hashtag">#HomeBuiltAircraft</span><span class="hashtag">#VansAircraft</span>
+      <span class="hashtag">#RV7</span><span class="hashtag">#RV10</span><span class="hashtag">#AviatHusky</span>
+      <span class="hashtag">#RansAircraft</span><span class="hashtag">#ZenithAircraft</span><span class="hashtag">#EAA</span>
+      <span class="hashtag">#AirVenture</span><span class="hashtag">#Oshkosh2025</span><span class="hashtag">#AvGeek</span>
+      <span class="hashtag">#PilotLife</span><span class="hashtag">#GeneralAviation</span><span class="hashtag">#AviationSafety</span>
+      <span class="hashtag">#CockpitLife</span><span class="hashtag">#FlightReady</span><span class="hashtag">#AlwaysBePrepared</span>
+      <span class="hashtag">#ModularGear</span><span class="hashtag">#MOLLEgear</span><span class="hashtag">#AviationGear</span>
+      <span class="hashtag">#CrossCountry</span><span class="hashtag">#BushFlying</span><span class="hashtag">#SportAviation</span>
+      <span class="hashtag">#MyAeroMolle</span><span class="hashtag">#BuildLog</span><span class="hashtag">#PlaneSpotter</span>
+      <span class="hashtag">#CentennialCO</span><span class="hashtag">#ColoradoAviation</span>
+    </div>
+  </div>
+
+  <!-- KPIS -->
+  <div class="section" id="kpis">
+    <h2>Goals & KPIs</h2>
+    <p class="sub">Measurable targets for the 90-day period across all platforms. Review weekly, adjust monthly.</p>
+    
+    <h3>Instagram 90-Day Targets</h3>
+    <div class="kpi-grid">
+      <div class="kpi-card"><div class="kpi-val">2.5K</div><div class="kpi-label">Follower Growth</div></div>
+      <div class="kpi-card"><div class="kpi-val">4.5%</div><div class="kpi-label">Avg Engagement Rate</div></div>
+      <div class="kpi-card"><div class="kpi-val">50K</div><div class="kpi-label">Reel Views Total</div></div>
+      <div class="kpi-card"><div class="kpi-val">120</div><div class="kpi-label">UGC Tags / Mentions</div></div>
+    </div>
+
+    <h3>Facebook 90-Day Targets</h3>
+    <div class="kpi-grid">
+      <div class="kpi-card"><div class="kpi-val">800</div><div class="kpi-label">Page Likes Gained</div></div>
+      <div class="kpi-card"><div class="kpi-val">3%</div><div class="kpi-label">Post Reach Rate</div></div>
+      <div class="kpi-card"><div class="kpi-val">$500</div><div class="kpi-label">Monthly Ad Budget</div></div>
+      <div class="kpi-card"><div class="kpi-val">25</div><div class="kpi-label">Lead Gen Form Fills</div></div>
+    </div>
+
+    <h3>LinkedIn 90-Day Targets</h3>
+    <div class="kpi-grid">
+      <div class="kpi-card"><div class="kpi-val">300</div><div class="kpi-label">Page Followers</div></div>
+      <div class="kpi-card"><div class="kpi-val">5</div><div class="kpi-label">Industry Articles</div></div>
+      <div class="kpi-card"><div class="kpi-val">3</div><div class="kpi-label">Distributor Leads</div></div>
+      <div class="kpi-card"><div class="kpi-val">8%</div><div class="kpi-label">Post Engagement Rate</div></div>
+    </div>
+
+    <h3>Recommended Tools</h3>
+    <div class="week-grid">
+      <div class="week-card">
+        <div class="week-num">Scheduling</div>
+        <div class="week-theme">Later / Buffer</div>
+        <ul class="post-list">
+          <li><span class="post-tag tag-post">FREE</span>Later.com — visual IG grid planner + auto-schedule</li>
+          <li><span class="post-tag tag-fb">PAID</span>Buffer — all 3 platforms, analytics, $15/mo</li>
+          <li><span class="post-tag tag-li">ALT</span>Meta Business Suite — free for IG + FB</li>
+        </ul>
+      </div>
+      <div class="week-card">
+        <div class="week-num">Analytics</div>
+        <div class="week-theme">Track & Optimize</div>
+        <ul class="post-list">
+          <li><span class="post-tag tag-post">FREE</span>Instagram Insights — native analytics</li>
+          <li><span class="post-tag tag-fb">FREE</span>Facebook Page Insights + Ad Manager</li>
+          <li><span class="post-tag tag-li">FREE</span>LinkedIn Analytics — follower + post performance</li>
+          <li><span class="post-tag tag-video">PAID</span>Sprout Social — unified dashboard, $99/mo</li>
+        </ul>
+      </div>
+      <div class="week-card">
+        <div class="week-num">Design</div>
+        <div class="week-theme">Content Creation</div>
+        <ul class="post-list">
+          <li><span class="post-tag tag-post">FREE</span>Canva Pro — templates, brand kit, social sizes</li>
+          <li><span class="post-tag tag-reel">AI</span>CapCut — reels/video editing, AI captions</li>
+          <li><span class="post-tag tag-article">AI</span>Adobe Firefly — AI image enhancement</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<script>
+function show(id, btn) {
+  document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+  document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  btn.classList.add('active');
+}
+</script>
+</body>
+</html>
